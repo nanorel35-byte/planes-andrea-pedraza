@@ -253,6 +253,20 @@ POS=(function(){var d0=pf(PL.desde),n=PL.semanas.length,off=Math.round((HOYD-d0)
 var S={alt:false,altp:{},tab:"inicio",sem:POS.si,dia:POS.di,mood:1,com:[0,0,0,0],vasos:0,act:"",graf:"",op:{},coment:false,rec:{},compras:{},receta:false,loc:"Heladera",
  inv:(D.ejemplo?[{n:"Pollo",e:"🍗",q:"500 g · vence pronto",loc:"Heladera",have:true},{n:"Huevos",e:"🥚",q:"6 unidades",loc:"Heladera",have:true},{n:"Zapallito",e:"🥒",q:"2 unidades",loc:"Heladera",have:true},{n:"Arroz",e:"🍚",q:"1 kg",loc:"Alacena",have:false}]:[])};
 if(D.evo)S.graf=Object.keys(D.evo)[0];
+/*GUARDAR-INICIO*/
+var GK=(function(){var m=String(location.pathname||"").match(/\/p\/([a-z0-9]{6,30})\//);return "ap_"+(m?m[1]:String(NOM||"pac").replace(/\W+/g,"").toLowerCase())})();
+function gHoy(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var GD=gHoy();
+function gLeer(k){try{var v=localStorage.getItem(GK+k);return v?JSON.parse(v):null}catch(e){return null}}
+function gEscr(k,v){try{localStorage.setItem(GK+k,JSON.stringify(v))}catch(e){}}
+(function(){var h=gLeer("_hoy_"+GD);if(h){if(typeof h.mood==="number")S.mood=h.mood;if(h.com&&h.com.length)S.com=h.com;if(typeof h.vasos==="number")S.vasos=h.vasos;if(typeof h.act==="string")S.act=h.act}
+ var f=gLeer("_fijo");if(f){if(f.compras)S.compras=f.compras;if(f.op)S.op=f.op;if(f.rec)S.rec=f.rec;if(f.inv&&!D.ejemplo)S.inv=f.inv}})();
+var gUlt="";
+function gGuardar(){var hoy=gHoy();if(hoy!==GD){GD=hoy;S.mood=1;S.com=S.com.map(function(){return 0});S.vasos=0;S.act=""}
+ var h={mood:S.mood,com:S.com,vasos:S.vasos,act:S.act},f={compras:S.compras,op:S.op,rec:S.rec,inv:S.inv},j=JSON.stringify([h,f]);if(j===gUlt)return;gUlt=j;gEscr("_hoy_"+GD,h);gEscr("_fijo",f);
+ try{var idx=gLeer("_dias")||[];if(idx.indexOf(GD)<0){idx.push(GD);idx.sort();while(idx.length>60){try{localStorage.removeItem(GK+"_hoy_"+idx.shift())}catch(e){}}gEscr("_dias",idx)}}catch(e){}}
+setInterval(gGuardar,1500);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")gGuardar()});window.addEventListener("pagehide",gGuardar);document.addEventListener("click",function(){setTimeout(gGuardar,50)},true);document.addEventListener("change",function(){setTimeout(gGuardar,50)},true);
+/*GUARDAR-FIN*/
 var FR=["Cada comida es una nueva oportunidad de cuidarte.","Los cambios chiquitos y constantes son los que se quedan.","Hoy no tenés que ser perfecto, solo seguir.","Tomarte un vaso de agua también es avanzar.","Lo que hiciste hasta acá cuenta. Seguí a tu ritmo."];
 var frase=FR[new Date().getDate()%FR.length];
 var TABS=[["inicio","🏠","Inicio"],["menu","🍽️","Menú"],["hoy","☀️","Hoy"],["cocina","🍳","Cocina"]];
