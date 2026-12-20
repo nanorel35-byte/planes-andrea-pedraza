@@ -9,7 +9,8 @@
 <title>Mi plan nutricional · AP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../../lib/jspdf-2.5.1.umd.min.js"></script>
+<script>if(!window.jspdf){var s_=document.createElement("script");s_.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";document.head.appendChild(s_)}</script>
 <style>
 :root{--g:#1F4D3A;--g2:#2F6F55;--g3:#E4F1E8;--co:#E8735A;--co2:#FDE9E3;--sun:#F6B93B;--sun2:#FFF3D6;--sky:#3D8FD1;--sky2:#E3F1FC;--bg:#F7F5EF;--tx:#1E2B24;--mu:#5C6B63;--card:#fff;--ln:#E7ECE6}
 *{box-sizing:border-box}
@@ -314,7 +315,7 @@ function vInicio0(){var c=D.cuerpo,mt=D.metab,ms=PL.mensaje,h=hero("Hola, "+esc(
  else h+='<div class="card" style="background:var(--g3);border-color:#CFE4D6"><div class="p" style="font-weight:500">💬 '+esc(frase)+'</div></div>';
  h+='<h3>📋 Mi plan</h3>'+pdfCard()+'<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Plan vigente</b><span class="xt" style="margin:0">Aprobado</span></div><p class="m" style="margin:6px 0 0">Del '+fdate(PL.desde)+' al '+fdate(PL.hasta)+'</p></div>';
  if(PL.plato&&PLATOS[PL.plato])h+='<h3>🍽️ Cómo armamos nuestro plato</h3><div class="card"><p class="m" style="margin:0 0 8px">'+esc(ms&&ms.intro||"")+'</p><div class="plate">'+plateSvg(PL.plato,170)+legend(PL.plato)+'</div></div>';
- if(ms&&ms.checks)h+='<div class="card"><b>'+esc(ms.titulo)+'</b><ul class="checks">'+ms.checks.map(function(t){return '<li><i>✓</i>'+esc(t)+'</li>'}).join("")+'</ul></div>';
+ if(ms&&ms.checks)h+='<h3>✅ Para recordar</h3><div class="card"><ul class="checks">'+ms.checks.map(function(t){return '<li><i>✓</i>'+esc(t)+'</li>'}).join("")+'</ul></div>';
  if(c)h+='<h3>🧍 Mi cuerpo hoy</h3><div class="stats"><div class="st s1"><span class="e">⚖️</span><b>'+fm(c.peso)+'</b><span>Peso (kg)</span></div><div class="st s2"><span class="e">📏</span><b>'+fm(c.altura)+'</b><span>Altura (cm)</span></div><div class="st s3"><span class="e">🎯</span><b>'+fm(c.imc)+'</b><span>IMC</span></div></div>'+
   '<div class="stats" style="margin-top:10px"><div class="st s4"><span class="e">🔥</span><b>'+(c.grasa==null?'–':fmt(c.grasa)+'%')+'</b><span>Grasa</span></div><div class="st s1"><span class="e">📐</span><b>'+fm(c.cintura)+'</b><span>Cintura (cm)</span></div><div class="st s2"><span class="e">🎉</span><b>'+(c.baja>0?'−'+fmt(c.baja):'–')+'</b><span>kg desde el inicio</span></div></div><p class="m" style="margin:8px 4px 0">El IMC es un indicador complementario, no el único criterio.</p>';
  if(mt)h+='<h3>⚡ Mi metabolismo</h3><div class="card"><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="st s3"><b>'+mt.basal+'</b><span>Basal (kcal)</span></div><div class="st s1"><b>'+mt.gasto+'</b><span>Gasto total (kcal)</span></div></div><p class="m" style="margin:10px 0 0">Son estimaciones (ecuación Mifflin-St Jeor). Tu nutricionista las ajusta en cada consulta.</p></div>';
