@@ -21,7 +21,7 @@ var KEY="plan_clave_"+location.pathname;
 async function gunzip(u){var ds=new DecompressionStream("gzip"),st=new Blob([u]).stream().pipeThrough(ds);return new Uint8Array(await new Response(st).arrayBuffer())}
 async function abrir(cl,auto){var er=document.getElementById("er"),bt=document.getElementById("b");er.textContent="";bt.disabled=true;bt.textContent="Abriendo…";
  try{if(!window.crypto||!crypto.subtle)throw new Error("nocrypto");
-  var rs=await Promise.all([fetch("data.json?v="+Date.now(),{cache:"no-store"}),fetch("../../app.html",{cache:"no-cache"})]);
+  var rs=await Promise.all([fetch("data.json?v="+Date.now(),{cache:"no-store"}),fetch("../../app.html?v="+Date.now(),{cache:"no-store"})]);
   if(!rs[0].ok||!rs[1].ok)throw new Error("nodata");
   var P=JSON.parse((await rs[0].text()).trim()),app=await rs[1].text();
   var cands=[cl];var pt=null,lastErr=null;
